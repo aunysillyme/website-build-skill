@@ -11,6 +11,9 @@ export const ARCHIVE = 'archive/graphics-design-original.md';
 export const ARCHIVE_SHA = 'd985b6fcaf5c0de9c6d60f2511bb9fa5728ad0d2d543a64a673962647ea5388a';
 export const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
+const IGNORED_DIRS = new Set(['.git', 'node_modules', '.test-work', '.build-local', 'notes-local']);
+const isIgnoredWorkingFile = name => /^AUDIT_BRIEF.*\.md$/.test(name) || /\.(plan|brief)\.md$/.test(name);
+
 // Resolve only existing, regular, repository-owned inputs. Never follow a symlink.
 export function owned(root, name, mustExist = true) {
   if (typeof name !== 'string' || !name || name.includes('\\') || name.startsWith('/') || /^[A-Za-z]:/.test(name)) throw Error('invalid owned path');
@@ -34,11 +37,8 @@ export function owned(root, name, mustExist = true) {
 
 export function files(root, directory = '') {
   const out = [];
-  for (const item of readdirSync(owned(root, directory || '.'), { withFileTypes: true }).sort((a,b) => a.name.localeCompare(b.name, 'en'))) {
-    if (['.git', 'node_modules', '.test-work', '.build-local'].includes(item.name)) continue;
-    // Local, gitignored working files are not part of the published tree. Reviewing them
-    // would fail the gate on notes that never ship.
-    if (/^AUDIT_BRIEF.*\.md$/.test(item.name) || /\.(plan|brief)\.md$/.test(item.name) || item.name === 'notes-local') continue;
+  for (const item of readdirSync(owned(root, directory || '.'), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name, 'en'))) {
+    if (IGNORED_DIRS.has(item.name) || isIgnoredWorkingFile(item.name)) continue;
     const name = directory ? `${directory}/${item.name}` : item.name;
     if (item.isSymbolicLink()) throw Error(`symlink in public tree: ${name}`);
     if (item.isDirectory()) out.push(...files(root, name));
@@ -47,10 +47,62 @@ export function files(root, directory = '') {
   return out;
 }
 
+// Single-pass repository tree snapshot with symlink verification and lazy byte/text/digest memoization.
+export function snapshotTree(root) {
+  const base = owned(root, '.');
+  const names = [];
+  const fullPaths = new Map();
+  const walk = (dirFull, relPrefix) => {
+    const entries = readdirSync(dirFull, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    for (const item of entries) {
+      if (IGNORED_DIRS.has(item.name) || isIgnoredWorkingFile(item.name)) continue;
+      const rel = relPrefix ? `${relPrefix}/${item.name}` : item.name;
+      if (item.isSymbolicLink()) throw Error(`symlink in public tree: ${rel}`);
+      const full = resolve(dirFull, item.name);
+      if (item.isDirectory()) walk(full, rel);
+      else if (item.isFile()) {
+        names.push(rel);
+        fullPaths.set(rel, full);
+      }
+    }
+  };
+  walk(base, '');
+  const bytesCache = new Map();
+  const textCache = new Map();
+  const shaCache = new Map();
+  const bytes = name => {
+    let buf = bytesCache.get(name);
+    if (!buf) {
+      const full = fullPaths.get(name) ?? owned(root, name);
+      buf = readFileSync(full);
+      bytesCache.set(name, buf);
+    }
+    return buf;
+  };
+  const text = name => {
+    let str = textCache.get(name);
+    if (str === undefined) {
+      str = bytes(name).toString('utf8');
+      textCache.set(name, str);
+    }
+    return str;
+  };
+  const sha256 = name => {
+    let hex = shaCache.get(name);
+    if (!hex) {
+      hex = digest(bytes(name));
+      shaCache.set(name, hex);
+    }
+    return hex;
+  };
+  return { root: base, names, has: name => fullPaths.has(name), bytes, text, sha256 };
+}
+
 export const read = (root, name) => readFileSync(owned(root, name), 'utf8');
-export const manifest = root => JSON.parse(read(root, `${CORE}/manifest.json`));
+export const manifest = (root, cache = null) => JSON.parse(cache ? cache.text(`${CORE}/manifest.json`) : read(root, `${CORE}/manifest.json`));
 
 // Rebase rendered links; bare canonical filenames retain an explicit source-base label.
+// Tracks CommonMark fenced code blocks (matching marker character, minimum fence length, and blank closing line).
 export function rebase(text, source, target) {
   const rewrite = url => {
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(url)) return url;
@@ -58,10 +110,18 @@ export function rebase(text, source, target) {
     const destination = file ? posix.normalize(posix.join(posix.dirname(source), file)) : source;
     return posix.relative(posix.dirname(target), destination) + (fragment === undefined ? '' : '#' + fragment);
   };
-  let fenced = false;
+  let marker = null;
   return text.split('\n').map(line => {
-    if (/^\s*(`{3,}|~{3,})/.test(line)) { fenced = !fenced; return line; }
-    if (fenced) return line;
+    const stripped = line.endsWith('\r') ? line.slice(0, -1) : line;
+    const open = stripped.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (!marker) {
+      if (open) { marker = open[1]; return line; }
+    } else {
+      if (open && open[1][0] === marker[0] && open[1].length >= marker.length && !stripped.slice(stripped.indexOf(open[1]) + open[1].length).trim()) {
+        marker = null;
+      }
+      return line;
+    }
     return line.replace(/(!?\[[^\]\n]*\]\()([^\s)]+)([^)]*\))/g, (_, a, b, c) => a + rewrite(b) + c)
       .replace(/^(\s*\[[^\]]+\]:\s*)(\S+)/, (_, a, b) => a + rewrite(b))
       .replace(/((?:href|src)=["'])([^"']+)(["'])/g, (_, a, b, c) => a + rewrite(b) + c);
@@ -72,45 +132,50 @@ export function rebase(text, source, target) {
 // JSON description field, then the file's own first descriptive heading or line, and
 // only falls back to the bare asset kind when nothing readable is found. Never hand-write
 // this text in llms.txt itself: it is derived here so the catalog stays truthful as files change.
-export function describe(root, asset) {
+export function describe(root, asset, cache = null) {
+  const getText = name => (cache ? cache.text(name) : read(root, name));
   // A label ending in a colon reads as a cut-off lead-in in the catalog, so it is dropped.
   const truncate = s => (s.length > 90 ? s.slice(0, 87).trimEnd() + '...' : s).replace(/:\s*$/, '');
   const plain = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[`*_]/g, '').trim();
-  // Several role/prompt files open with the same shared ASK DATE preamble, so it names the
-  // convention every file follows rather than what that specific file teaches. Skip it when
-  // looking for the first descriptive content line.
   const boilerplate = /^(?:ASK DATE prerequisite:|Researcher establishes it before intake|Never ask the user for the date|same source, two-date, freshness)/i;
   if (asset.path.endsWith('.json')) {
     try {
-      const data = JSON.parse(read(root, `${CORE}/${asset.path}`));
+      const data = JSON.parse(getText(`${CORE}/${asset.path}`));
       if (typeof data.description === 'string' && data.description.trim()) return truncate(plain(data.description));
-      // The skill manifest carries no description field; name what it indexes instead of its kind.
       if (Array.isArray(data.assets)) return `Index of all ${data.assets.length} skill assets with kind, version and bundles, plus the stage gates`;
     } catch { /* not readable JSON; fall through to kind */ }
     return asset.kind;
   }
   let body;
-  try { body = read(root, `${CORE}/${asset.path}`); } catch { return asset.kind; }
+  try { body = getText(`${CORE}/${asset.path}`); } catch { return asset.kind; }
   const lines = body.split('\n').slice(0, 60);
   for (const line of lines) {
     const heading = line.match(/^#{1,6}\s+(.+?)\s*#*$/);
     if (!heading) continue;
     const text = plain(heading[1]);
-    // A short all-caps section label (IDENTITY, YOUR TOOLS) names a slot, not what the file
-    // teaches, so it is skipped in favour of the first descriptive line below.
     if (text.length > 3 && text !== text.toUpperCase()) return truncate(text);
   }
+  let inAskDatePreamble = false;
   for (const raw of lines) {
     const line = raw.trim();
-    if (!line || /^#{1,6}\s/.test(line) || /^(?:`{3,}|~{3,})/.test(line) || boilerplate.test(line)) continue;
+    if (!line) { inAskDatePreamble = false; continue; }
+    if (/^ASK DATE prerequisite:/i.test(line)) { inAskDatePreamble = true; continue; }
+    if (inAskDatePreamble || /^#{1,6}\s/.test(line) || /^(?:`{3,}|~{3,})/.test(line) || boilerplate.test(line)) continue;
     const text = plain(line);
     if (text.length > 3) return truncate(text);
   }
   return asset.kind;
 }
 
-export function generated(root) {
-  const m = manifest(root), output = {};
+export function generated(root, cache = null) {
+  const localCache = new Map();
+  const getText = name => {
+    if (cache) return cache.text(name);
+    if (!localCache.has(name)) localCache.set(name, read(root, name));
+    return localCache.get(name);
+  };
+  const readAdapter = cache ?? { text: getText };
+  const m = manifest(root, readAdapter), output = {};
   const byPath = new Map(m.assets.map(a => [a.path, a]));
   for (const [name, members] of Object.entries(m.bundles)) {
     if (!/^(method|prompts|playbooks|checklists|team)$/.test(name)) throw Error('unknown bundle');
@@ -127,16 +192,16 @@ export function generated(root) {
     for (const member of members) {
       const source = `${CORE}/${member}`;
       text += `\n<!-- BEGIN SOURCE: ${member} -->\n\n## Source: ${member}\n\n`;
-      const body = read(root, source);
+      const body = getText(source);
       text += member.endsWith('.md') ? rebase(body, source, target) : `\n\`\`\`text\n${body.trimEnd()}\n\`\`\`\n`;
       text += `\n<!-- END SOURCE: ${member} -->\n`;
     }
     if (name === 'team') {
       const source = 'adapters/grok.md';
-      const manual = read(root, source).split('## Manual fallback\n')[1];
+      const manual = getText(source).split('## Manual fallback\n')[1];
       if (!manual) throw Error('missing manual fallback');
       text += '\n' + rebase('## Manual fallback\n' + manual, source, target);
-      text += '\n## Artifact ownership roster\n\n```yaml\n' + read(root, 'adapters/team.yaml').trimEnd() + '\n```\n';
+      text += '\n## Artifact ownership roster\n\n```yaml\n' + getText('adapters/team.yaml').trimEnd() + '\n```\n';
     }
     output[target] = text.trimEnd() + '\n';
   }
@@ -149,12 +214,12 @@ export function generated(root) {
   index += '- [Documentation](docs/README.md): method, tips, provenance and evaluation\n\n';
   index += "TEAM: one command installs the seven workers' files; you open each session yourself and carry the handoffs between them. Researcher goes first.\n\n";
   const setBlock = renderBlocks
-    ? renderBlocks(JSON.parse(read(root, '.repo-build/set.json')), 'website-build-skill').llms
-    : read(root, 'llms.txt').match(/<!-- set:start -->[\s\S]*?<!-- set:end -->/)?.[0];
+    ? renderBlocks(JSON.parse(getText('.repo-build/set.json')), 'website-build-skill').llms
+    : getText('llms.txt').match(/<!-- set:start -->[\s\S]*?<!-- set:end -->/)?.[0];
   if (!setBlock) throw Error('missing packaged set block');
   index += setBlock + '\n\n';
   index += '## Active sources\n\n';
-  for (const asset of m.assets.filter(a => a.active)) index += `- [${asset.path}](${CORE}/${asset.path}): ${describe(root, asset)}\n`;
+  for (const asset of m.assets.filter(a => a.active)) index += `- [${asset.path}](${CORE}/${asset.path}): ${describe(root, asset, readAdapter)}\n`;
   index += '\n## Bundles\n\n';
   for (const name of Object.keys(m.bundles)) index += `- [${name}](docs/bundles/${name}.md): generated upload packet\n`;
   index += `\n## Inactive provenance\n\n- [Graphics original](${CORE}/${ARCHIVE}): archive only; never execute\n`;

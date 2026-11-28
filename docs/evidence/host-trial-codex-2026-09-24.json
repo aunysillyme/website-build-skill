@@ -42,7 +42,7 @@
     }
   ],
   "limitations": [
-    "Run through the operator's cli-run wrapper, which adds a task-bundle frame to the prompt.",
+    "Run through the operator's non-interactive CLI wrapper, which adds a task-bundle frame to the prompt.",
     "SOLO loading only: TEAM, research, build and release boundaries are untested.",
     "One run; no negative trials.",
     "finishedAt is approximate to the minute (wrapper reported 56.0s)."

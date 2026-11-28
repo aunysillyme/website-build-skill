@@ -1,8 +1,8 @@
 {
   "status": "MEASURED EVALUATION (one page, simulated mobile throttling, Chromium headless shell)",
-  "scope": "Test-page baseline vs all-six feel-layer kit comparison backing playbooks/feel-layer.md (RND-116); docs/evaluation/feel-layer/ is excluded from the npm tarball.",
+  "scope": "Test-page baseline vs all-six feel-layer kit comparison backing playbooks/feel-layer.md; docs/evaluation/feel-layer/ is excluded from the npm tarball.",
   "command": "cd docs/evaluation/feel-layer && node build.mjs && (node serve.mjs & pid=$!; trap 'kill $pid' EXIT; node lh.mjs && node rm-test.mjs && node nf-test.mjs)",
-  "environment": "orchestra-a1 (Linux ARM64, Node 22, Chromium headless shell 1248); Lighthouse 13.6.0, playwright-core 1.65.1",
+  "environment": "Linux ARM64 host (Node 22, Chromium headless shell 1248); Lighthouse 13.6.0, playwright-core 1.65.1",
   "date": "2026-11-18",
   "exitCode": 0,
   "artifact": "docs/evaluation/feel-layer/lh-results.json",

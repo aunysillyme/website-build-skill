@@ -16,8 +16,8 @@ node --test test/*.test.mjs
 Check performs no writes. The test suite copies synthetic fixtures into the OS temporary directory (`os.tmpdir()`),
 mutates one condition, asserts the named rejection and removes each scratch copy.
 The GREEN control and the RED cases run against the same policy the CLI and CI use; there is
-no separate test-only exemption. The public-identifier policy is resolved: the owning account
-is permitted on the exact CODEOWNERS line and inside repository URLs, and the supported host's
+no separate test-only exemption. The public-identifier policy is resolved: the owner's public brand,
+domains, handles and repository URLs are permitted across public files, and the supported host's
 product name is permitted as a product name. A path-shaped use of that product name is still
 rejected, so a local working directory cannot pass through the exemption, and a test covers
 that case. Private identifiers are also rejected in filenames, not only in file contents.
@@ -54,14 +54,12 @@ It rejects personal paths, private identifiers, private names and email addresse
 Every exemption is narrow, exact and implemented once in `privacyIssues` (`src/validate.mjs`).
 The privacy tests run against that same function.
 
-- License: the one exact copyright line in `LICENSE`.
-- CODEOWNERS: the one exact owner line in `.github/CODEOWNERS`.
-- Product name: the supported host's public product name, as a name. Path-shaped uses stay rejected.
-- Own repository: `https://github.com/aunysillyme/website-build-skill` and the matching `raw.githubusercontent.com` URL, plus the npm shorthand `github:aunysillyme/website-build-skill`.
-- Funding: exactly `https://github.com/sponsors/aunysillyme`. Sentence punctuation after it (`. , ; : ] > *`) is allowed. A different handle, a longer path, a query or a fragment fails.
-- Sibling repositories: exactly `https://github.com/aunysillyme/agent-personalizer` and `https://github.com/aunysillyme/model-orchestrator`, in GitHub URL, raw file URL and npm shorthand spellings. A third repository or a longer name fails.
+- Legal notices: the exact copyright and CLA lines in `LICENSE`, `CONTRIBUTING.md` and `CHANGELOG.md`.
+- Public brand and handles: `Auny`, `Auny LLC`, `aunysillyme`, public profile URLs, `aunysillyme.dev` / `aunysillyme.com` domains, GitHub Sponsors URLs and public repository links.
+- Product name: the supported host's public product name, as a name. Path-shaped uses (`~/...`, `$HOME/...`, Windows paths) stay rejected.
+- Blocked private classes: vault paths, internal issue prefixes and links, local user home-directory paths, private hostnames, internal wrapper/guard names, email addresses and retired package names.
 
-The tests reject a third repository, longer names, other Sponsors handles and adjacent private text.
+The tests verify that public brand and repository references never exempt adjacent private paths, ticket IDs, hostnames or email addresses.
 These exemptions do not permit personal identifiers anywhere else.
 The unchanged inactive archive is checksum-pinned; its historical path is never copied into active prompts.
 Scratch fixture copies and version-control internals are outside the public-tree walker.
@@ -70,9 +68,9 @@ The final raw recursive sweep is a separate report step, so any literal policy c
 ## Structural checks
 
 Manifest assets must exist, match digests and contain all seven populated role bodies.
-The README question must match the canonical template. Every generated bundle uses manifest order.
-The workflow validator accepts the JSON subset of YAML, checks every action reference recursively,
-requires read-only permissions except the release publish job's scoped OIDC token, disables persisted checkout credentials,
+The installer guide (`docs/INSTALLER.md`) carries the canonical install menu verbatim, `README.md` summarizes it as a table, and `SKILL.md` omits it. Every generated bundle uses manifest order.
+The workflow validator accepts the JSON subset of YAML across `.github/workflows/*.yml`, checks every action reference against upstream-verified tag pins,
+requires read-only permissions except scoped OIDC/SARIF permissions on the `release.yml` `publish` and `scorecard.yml` `analysis` jobs, disables persisted checkout credentials,
 and requires concurrency cancellation and job timeouts. Other YAML syntax fails closed pending parser review.
 External URL reachability is outside the offline link check.
 
@@ -114,4 +112,4 @@ Run live evaluations only with explicit tool access and an approved budget.
 - [Bundle generator](../src/bundle.mjs), [validator](../src/validate.mjs), [build entry](https://github.com/aunysillyme/website-build-skill/blob/main/scripts/build.mjs), [check entry](https://github.com/aunysillyme/website-build-skill/blob/main/scripts/check.mjs).
 - [CLI contract](../src/cli.mjs), [destination catalog](../src/catalog.mjs), [install contract](../src/install.mjs), [agent contract](../src/agents.mjs).
 - [Entry point](../bin/website-build-skill.mjs), [install engine](../src/install.mjs), [package metadata](../package.json), [lock metadata](https://github.com/aunysillyme/website-build-skill/blob/main/package-lock.json).
-- [Check workflow](https://github.com/aunysillyme/website-build-skill/blob/main/.github/workflows/check.yml), [release boundary](https://github.com/aunysillyme/website-build-skill/blob/main/.github/workflows/release.yml).
+- [Check workflow](https://github.com/aunysillyme/website-build-skill/blob/main/.github/workflows/check.yml), [release boundary](https://github.com/aunysillyme/website-build-skill/blob/main/.github/workflows/release.yml), [Scorecard workflow](https://github.com/aunysillyme/website-build-skill/blob/main/.github/workflows/scorecard.yml), [site rebuild hook](https://github.com/aunysillyme/website-build-skill/blob/main/.github/workflows/notify-dev-site.yml).

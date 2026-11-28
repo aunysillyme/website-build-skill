@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { writeFileSync, unlinkSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { check as strictCheck, privacyIssues, linkIssues, workflowIssues } from '../src/validate.mjs';
-import { read, CORE, ARCHIVE } from '../src/bundle.mjs';
+import { read, rebase, CORE, ARCHIVE } from '../src/bundle.mjs';
 import { fixture, change, root, candidateCheck as check } from './helpers.mjs';
 
 test('GREEN: candidate public-identifier policy passes without edits', () => assert.deepEqual(check(root), []));
@@ -183,4 +183,53 @@ test('WORKFLOW rejects unverified action SHAs even when step.name omits a versio
     assert.ok(issues.some(s => s.startsWith('ACTION_PIN:') && s.includes('unverified pin')),
       `expected unverified pin error for name=${String(stepName)}`);
   }
+});
+
+test('rebase() respects CommonMark nested and tilde fences without mis-toggling on inner markers', () => {
+  const sample = [
+    'Before [guide](../playbooks/accessibility.md).',
+    '~~~~markdown',
+    '```md',
+    'Inside nested fence [untouched](../playbooks/accessibility.md).',
+    '```',
+    '~~~~',
+    'After [checklist](../checklists/build.md#gate).',
+  ].join('\n');
+  const out = rebase(sample, 'skills/website-build-skill/prompts/05-stack-and-build.md', 'docs/bundles/prompts.md');
+  assert.match(out, /Before \[guide\]\(\.\.\/\.\.\/skills\/website-build-skill\/playbooks\/accessibility\.md\)\./);
+  assert.match(out, /Inside nested fence \[untouched\]\(\.\.\/playbooks\/accessibility\.md\)\./);
+  assert.match(out, /After \[checklist\]\(\.\.\/\.\.\/skills\/website-build-skill\/checklists\/build\.md#gate\)\./);
+});
+
+test('TOPICS allows >20 npm keywords when REPO_SETTINGS topics stay <=20 and are a subset of keywords', () => fixture(r => {
+  const pkg = JSON.parse(read(r, 'package.json'));
+  assert.ok(pkg.keywords.length > 20, 'npm keywords expanded beyond 20');
+  assert.deepEqual(check(r), []);
+
+  change(r, 'package.json', s => {
+    const p = JSON.parse(s);
+    p.keywords = p.keywords.filter(k => k !== 'claude-code');
+    return JSON.stringify(p, null, 2) + '\n';
+  });
+  assert.ok(check(r).includes('TOPICS:invalid or mismatched keywords'), 'missing GitHub topic in npm keywords must fail');
+}));
+
+test('TOPICS rejects >20 GitHub topics in REPO_SETTINGS.md and marketplace description drift', () => fixture(r => {
+  change(r, 'REPO_SETTINGS.md', s => s.replace('- aeo\n', '- aeo\n- extra-twenty-first-topic\n'));
+  assert.ok(check(r).includes('TOPICS:invalid or mismatched keywords'));
+  change(r, '.claude-plugin/marketplace.json', s => {
+    const m = JSON.parse(s);
+    m.description = 'Drifted marketplace description';
+    return JSON.stringify(m, null, 2) + '\n';
+  });
+  assert.ok(check(r).includes('DESCRIPTION_DRIFT:plugin metadata'));
+}));
+
+test('notify-dev-site workflow passes structural validation and passes secret URL via curl stdin config', () => {
+  const raw = read(root, '.github/workflows/notify-dev-site.yml');
+  assert.deepEqual(workflowIssues('.github/workflows/notify-dev-site.yml', raw), []);
+  const wf = JSON.parse(raw);
+  const runScript = wf.jobs.notify.steps[0].run;
+  assert.match(runScript, /curl[^\n]*--config -/);
+  assert.doesNotMatch(runScript, /curl[^\n]*"\$DEV_SITE_DEPLOY_HOOK"/);
 });

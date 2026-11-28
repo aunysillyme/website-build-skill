@@ -107,18 +107,28 @@ function validate(request) {
 
 function plan(request, destination, project, scope) {
   const coreRoot = owned(packageRoot, CORE);
-  const entries = files(coreRoot).map(name => ({ path: safePath(destination, name), bytes: fs.readFileSync(owned(coreRoot, name)), root: project }));
+  const entries = files(coreRoot).map(name => {
+    const bytes = fs.readFileSync(owned(coreRoot, name));
+    return { path: safePath(destination, name), bytes, sha256: digest(bytes), root: project };
+  });
   if (request.mode === 'team') {
+    const seenPaths = new Set(entries.map(e => e.path));
     for (const name of files(packageRoot, 'docs/bundles').filter(name => /^docs\/bundles\/[^/]+\.md$/.test(name))) {
       const bytes = fs.readFileSync(owned(packageRoot, name));
-      entries.push({ path: safePath(destination, `bundles/${basename(name)}`), bytes, root: project });
+      const sha256 = digest(bytes);
+      const bundlePath = safePath(destination, `bundles/${basename(name)}`);
+      entries.push({ path: bundlePath, bytes, sha256, root: project });
+      seenPaths.add(bundlePath);
       if (request.bundleDir !== undefined) {
         const path = safePath(destination, resolve(destination, request.bundleDir, basename(name)));
-        if (!entries.some(entry => entry.path === path)) entries.push({ path, bytes, root: project });
+        if (!seenPaths.has(path)) {
+          entries.push({ path, bytes, sha256, root: project });
+          seenPaths.add(path);
+        }
       }
     }
     for (const agent of generateAgents({ target: request.target, project, destination, scope })) {
-      entries.push({ path: safePath(project, agent.relPath), bytes: agent.bytes, root: project, isAgent: true });
+      entries.push({ path: safePath(project, agent.relPath), bytes: agent.bytes, sha256: digest(agent.bytes), root: project, isAgent: true });
     }
   }
   return entries;
@@ -377,8 +387,15 @@ export function install(request = {}) {
     if (request.receipt) safePath(receiptRoot, receiptPath);
     if (inside(destination, receiptPath) && receiptPath === destination) throw Error('Receipt collides with destination');
     entries = plan(request, destination, project, scope);
-    for (const entry of entries) {
-      if (entries.some(other => other !== entry && inside(entry.path, other.path))) throw Error(`Planned file/directory collision: ${entry.path}`);
+    const sortedByPrefix = [...entries].sort((a, b) => {
+      const ka = a.path.endsWith(sep) ? a.path : a.path + sep;
+      const kb = b.path.endsWith(sep) ? b.path : b.path + sep;
+      return ka < kb ? -1 : (ka > kb ? 1 : 0);
+    });
+    for (let i = 1; i < sortedByPrefix.length; i++) {
+      if (inside(sortedByPrefix[i - 1].path, sortedByPrefix[i].path)) {
+        throw Error(`Planned file/directory collision: ${sortedByPrefix[i - 1].path}`);
+      }
     }
     if (entries.some(entry => entry.path === receiptPath || inside(entry.path, receiptPath) || inside(receiptPath, entry.path))) throw Error('Receipt collides with installed content');
     integration = integrationFor(project, destination, request.target);
@@ -407,7 +424,7 @@ export function install(request = {}) {
     if (conflicts.length) return result(3, `Preflight conflicts; nothing written:\n${conflicts.join('\n')}`);
   } catch (error) { return request.uninstall ? result(2, error.message) : result(3, `Preflight refused; nothing written: ${error.message}`); }
 
-  const plannedFiles = entries.map(entry => ({ path: entry.path, sha256: digest(entry.bytes), action: entry.action }));
+  const plannedFiles = entries.map(entry => ({ path: entry.path, sha256: entry.sha256, action: entry.action }));
   const carried = [], carriedDirs = [];
   if (oldReceipt) {
     for (const entry of oldReceipt.files) {
@@ -441,7 +458,13 @@ export function install(request = {}) {
     && JSON.stringify(oldReceipt.package) === JSON.stringify(receipt.package)
     && JSON.stringify(oldReceipt.integration) === JSON.stringify(integration)
     && oldReceipt.files.length === receipt.files.length
-    && receipt.files.every(entry => oldReceipt.files.some(old => old.path === entry.path && old.sha256 === entry.sha256 && old.action === entry.action));
+    && (() => {
+      const oldMap = new Map(oldReceipt.files.map(old => [old.path, old]));
+      return receipt.files.every(entry => {
+        const old = oldMap.get(entry.path);
+        return old !== undefined && old.sha256 === entry.sha256 && old.action === entry.action;
+      });
+    })();
   const noChanges = entries.every(entry => !entry.wrote) && sameReceipt;
   const lines = entries.map(entry => `${entry.wrote ? 'write' : 'identical'}: ${entry.path}`);
   lines.push(`${noChanges ? 'identical' : 'write'} receipt: ${receiptPath}`);
@@ -470,7 +493,7 @@ export function install(request = {}) {
       const entryRoot = entry.root ?? project;
       safePath(entryRoot, entry.path);
       if (entry.wrote) writeNew(entry.path, entry.bytes, landed, entryRoot, made);
-      else if (digest(fs.readFileSync(entry.path)) !== digest(entry.bytes)) throw Error(`File changed during install: ${entry.path}`);
+      else if (digest(fs.readFileSync(entry.path)) !== entry.sha256) throw Error(`File changed during install: ${entry.path}`);
     }
     // Read every file back before the receipt claims it. A digest taken from the bytes we
     // meant to write is a record of the intention, not of what is on disk.

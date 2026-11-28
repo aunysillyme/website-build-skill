@@ -2,7 +2,8 @@
 
 TEAM: one command installs the seven workers' files and subagent definitions; you open each session or invoke subagents from the main session and carry the handoffs between them. Researcher goes first.
 
-This guide covers standalone Gemini CLI (`@google/gemini-cli`), which uses `.gemini/` paths and is separate from Google Antigravity (`agy`).
+This guide covers standalone Gemini CLI (`@google/gemini-cli`), which uses `.gemini/` paths and is separate from Google Antigravity (Gemini (via Antigravity CLI)).
+Consumer Google AI Pro and Ultra `Login with Google` OAuth in standalone Gemini CLI was deprecated on 2026-06-18; configure `GEMINI_API_KEY`, Vertex AI or Workspace credentials for `@google/gemini-cli`, or use `--target antigravity` for Google Antigravity.
 Check trusted-folder status and active policy settings before starting.
 - Project install (`--scope project`): `npx website-build-skill --team --target gemini-cli --dir . --scope project --yes` (or `--solo`). This installs the skill to `.gemini/skills/website-build-skill/` and, in `--team` mode, generates seven subagent definitions under `.gemini/agents/website-<role>.md`.
 - User install (`--scope user`): `npx website-build-skill --team --target gemini-cli --scope user --yes` installs the skill to `~/.gemini/skills/website-build-skill/` and, in `--team` mode, generates subagent definitions under `~/.gemini/agents/website-<role>.md`.

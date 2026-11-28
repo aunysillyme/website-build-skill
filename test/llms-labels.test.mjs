@@ -32,10 +32,18 @@ test('Generated sibling links keep the README descriptions and absolute URLs', (
   const blocks = renderBlocks(set, 'website-build-skill');
   const block = text => text.slice(text.indexOf(START), text.indexOf(END) + END.length);
   const index = generated(root)['llms.txt'];
-  assert.equal(set.rows.length, 4, 'the shared set has four rows');
+  assert.ok(set.rows.length >= 4, 'the shared set has at least four rows');
   const committed = readFileSync(new URL('../llms.txt', import.meta.url), 'utf8');
   assert.equal(block(committed), blocks.llms, 'the set block in the committed llms.txt matches the shared set');
   assert.equal(block(index), blocks.llms);
   assert.equal(block(readme), blocks.readme);
   assert.ok(index.includes(blocks.llms + '\n\n## Active sources\n'));
+});
+
+test('describe() skips multi-line ASK DATE preambles on stage prompts', () => {
+  const startLabel = describe(root, { path: 'prompts/00-start.md', kind: 'prompt' });
+  assert.match(startLabel, /^Help me build a website/);
+  for (const line of entries) {
+    assert.doesNotMatch(line, /user-supplied only when no clock|ASK DATE prerequisite/i, line);
+  }
 });

@@ -1,6 +1,6 @@
-# Feel layer test page (RND-116)
+# Feel layer test page
 
-Evidence for the feel-layer playbook ([playbooks/feel-layer.md](../../../skills/website-build-skill/playbooks/feel-layer.md)). Not shipped: `docs/evaluation/**` is excluded from the npm tarball. Measured 2026-11-18 on orchestra-a1 (Linux ARM64, Node 22, Chromium headless shell 1248).
+Evidence for the feel-layer playbook ([playbooks/feel-layer.md](../../../skills/website-build-skill/playbooks/feel-layer.md)). Not shipped: `docs/evaluation/**` is excluded from the npm tarball. Measured 2026-11-18 on a dedicated Linux ARM64 host (Node 22, Chromium headless shell 1248).
 
 ## What was tested
 

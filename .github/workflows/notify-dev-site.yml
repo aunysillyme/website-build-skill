@@ -1,27 +1,38 @@
-name: Notify aunysillyme.dev
-
-'on':
-  release:
-    types: [published]
-  push:
-    tags: ['v*', '*-v*']
-  workflow_dispatch:
-
-permissions: {}
-
-jobs:
-  notify:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger the dev site build
-        env:
-          DEV_SITE_DEPLOY_HOOK: ${{ secrets.DEV_SITE_DEPLOY_HOOK }}
-        run: |
-          if [ -z "$DEV_SITE_DEPLOY_HOOK" ]; then
-            echo "::notice::DEV_SITE_DEPLOY_HOOK is empty. Skipping the dev site build."
-            exit 0
-          fi
-          if ! curl --silent --output /dev/null --fail --retry 3 --max-time 30 --request POST "$DEV_SITE_DEPLOY_HOOK"; then
-            echo "::error::The dev site deployment hook request failed."
-            exit 1
-          fi
+{
+  "name": "Notify aunysillyme.dev",
+  "on": {
+    "release": {
+      "types": [
+        "published"
+      ]
+    },
+    "push": {
+      "tags": [
+        "v*",
+        "*-v*"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {},
+  "concurrency": {
+    "group": "notify-dev-site-${{ github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "notify": {
+      "name": "Trigger the dev site build",
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 5,
+      "steps": [
+        {
+          "name": "Trigger the dev site build",
+          "env": {
+            "DEV_SITE_DEPLOY_HOOK": "${{ secrets.DEV_SITE_DEPLOY_HOOK }}"
+          },
+          "run": "if [ -z \"$DEV_SITE_DEPLOY_HOOK\" ]; then\n  echo \"::notice::DEV_SITE_DEPLOY_HOOK is empty. Skipping the dev site build.\"\n  exit 0\nfi\nif ! printf 'url = \"%s\"\\n' \"$DEV_SITE_DEPLOY_HOOK\" | curl --silent --output /dev/null --fail --retry 3 --max-time 30 --request POST --config -; then\n  echo \"::error::The dev site deployment hook request failed.\"\n  exit 1\nfi"
+        }
+      ]
+    }
+  }
+}

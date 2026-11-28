@@ -187,3 +187,27 @@ test('Local Linux/Windows user paths fail while lowercase product prose and publ
   assert.deepEqual(privacyIssues('README.md', `${winUsers.toLowerCase()}alice\\project`), ['PRIVACY:README.md:1']);
   assert.deepEqual(privacyIssues(`docs${home}alice/note.md`, 'public note'), [`PRIVACY_NAME:docs${home}alice/note.md`]);
 });
+
+test('RED extended private-stack classes (tracker prefixes, hostnames, internal wrappers and canon docs) fail', () => {
+  const extraBlocked = [
+    ['rnd tracker id', ['R', 'ND-', '116'].join('')],
+    ['private hostname', ['orchestra', '-a1'].join('')],
+    ['sandbox box name', ['insta', 'box'].join('')],
+    ['secret injector', ['with', '-infisical'].join('')],
+    ['internal ops repo', ['agent', '-ops'].join('')],
+    ['internal cli wrapper', ['cli', '-run'].join('')],
+    ['internal browser tool', ['web', 'jev'].join('')],
+    ['internal gui driver', ['cua', '-driver'].join('')],
+    ['internal desk runner', ['desk', '-runner'].join('')],
+    ['internal pick guard', ['browser_pick', '_guard'].join('')],
+    ['internal retry guard', ['retry', '_guard'].join('')],
+    ['internal route gate', ['route', 'gate'].join('')],
+    ['internal skill eval', ['skill', 'eval'].join('')],
+    ['internal canon doc', ['05_how_we', '_build_repos'].join('')],
+  ];
+  for (const [label, token] of extraBlocked) {
+    assert.deepEqual(privacyIssues('README.md', `Measured on ${token} host.`), ['PRIVACY:README.md:1'], label);
+    assert.deepEqual(privacyIssues(`docs/${token}.md`, 'clean body'), [`PRIVACY_NAME:docs/${token}.md`], `${label} filename`);
+  }
+  assert.deepEqual(privacyIssues('README.md', 'Save in an Obsidian vault or use Gemini (via Antigravity CLI).'), []);
+});

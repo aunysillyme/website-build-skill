@@ -56,7 +56,7 @@
     }
   ],
   "limitations": [
-    "Run through the operator's cli-run wrapper, which adds a task-bundle frame to the prompt.",
+    "Run through the operator's non-interactive CLI wrapper, which adds a task-bundle frame to the prompt.",
     "Project skills load only in a trusted folder; the trial trusted it by a config entry, the same state the interactive trust prompt or grok --trust saves.",
     "Grok Build has no separate load-skill tool; loading means reading the SKILL.md path the catalog supplies.",
     "SOLO loading only: TEAM, research, build and release boundaries are untested. Grok Bot (Bots app) is untested.",
