@@ -27,7 +27,7 @@ blocked prerequisite and missed target; keep research and visual proof gates in 
 Propose a full rebuild with a smaller first version and wait for the user's yes
 before starting the full rebuild. Use the recorded demo as a reference with its stated limits.
 TEAM: one command installs the seven workers' files; you open each session yourself and carry the handoffs between them. Researcher goes first.
-Option 2 uses Claude Code, Codex, Hermes, Antigravity, or Grok Bot; the human checks each session.
+Option 2 uses Claude Code, Codex, Hermes, Antigravity, Gemini CLI, or Grok Bot; the human checks each session.
 Both options use the same gates. Solo review is INTERNAL until a different family reviews.
 Before intake or research, establish ASK DATE from host or shell clock without
 asking the user (allow `user-supplied` only when no clock or shell exists, and never

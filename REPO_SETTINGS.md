@@ -1,6 +1,6 @@
 # Repository settings
 
-Live read-back, not a plan. Security and automation settings were read on 2026-11-10;
+Live read-back, not a plan. Security, description, topic and release settings were read back on 2026-11-28;
 other dated rows retain their original read-back dates. Rerun the commands in [Read it back yourself](#read-it-back-yourself) before
 trusting any row; a checklist is only as current as its last read.
 
@@ -12,28 +12,28 @@ A skill pack that turns your AI into an expert website builder: current research
 
 ## Topics
 
-- [x] All twenty topics below are applied. Read back 2026-09-21. They describe adapter coverage and method scope, not verified host support.
+- [ ] Apply the twenty-topic set below in GitHub repository settings (replaces `brand-design`, `llm-skills`, `research-workflow` and `skill-pack` from the 2026-11-28 read-back with `ai-agents`, `cursor`, `frontend` and `gemini-cli`). They describe adapter coverage and method scope, not verified host support.
 
 - agent-skills
+- ai-agents
 - ai-skills
-- llm-skills
 - claude-skills
-- skill-pack
-- web-design
-- web-development
 - claude-code
 - codex
+- cursor
+- gemini-cli
+- antigravity
 - chatgpt
 - grok
-- antigravity
 - multi-agent
+- frontend
+- web-development
+- web-design
+- design-systems
 - accessibility
 - web-performance
 - seo
 - aeo
-- design-systems
-- brand-design
-- research-workflow
 
 ## Creation and access
 
@@ -65,7 +65,7 @@ sole maintainer can still push directly. Force pushes and deletions are blocked 
 - [ ] Require pull requests and an approving review for `main`: not applied, same reason.
 - [ ] Require code-owner review for source, workflow and publication changes: not applied.
 - [ ] Restrict the repository to selected actions: not applied; `allowed_actions` is `all`.
-- [ ] Publication setup: release.yml implements publishing on a matching version tag; only its publish job receives id-token: write. Registry bootstrap and trusted-publisher configuration require maintainer completion. No publication is established by the baseline receipt.
+- [x] Publication setup: release.yml publishes matching `v*` tags to npm through OIDC trusted publishing with SLSA provenance (`v0.1.0` through `v0.1.25` published on npm; `0.1.26` prepared on `main`). Only `release.yml` (`publish`) and `scorecard.yml` (`analysis`) receive `id-token: write`.
 - [ ] Maintainer notifications for failed Actions runs: delivery UNVERIFIED, no intentional safe failure has been sent.
 
 ## Social preview

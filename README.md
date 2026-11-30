@@ -122,6 +122,11 @@ Ask your AI to name the files it read before starting.
 | [model-orchestrator](https://github.com/aunysillyme/model-orchestrator) | Model router for AI coding agents: routes routine work to cheaper models with routing rules, 8 subagents, hooks and a CLI runner |
 | [repo-build-skill](https://github.com/aunysillyme/repo-build-skill) | Skill pack that teaches your AI to build, release and launch a GitHub repo: stack pick, README, AGENTS.md, llms.txt, repo SEO and AEO, trusted publishing. |
 | **website-build-skill** | A skill pack that turns your AI into an expert website builder: current research, design, code, accessibility, speed, SEO and security, alone or as a team. |
+| [lean-browser-use](https://github.com/aunysillyme/lean-browser-use) | Cut Claude Code browser use cost 3% to 25% (about 14% in 2 runs): fresh runner subagent, bulk reads, 3 guards and a token meter. One npx command. |
+| [lean-computer-use](https://github.com/aunysillyme/lean-computer-use) | Background Mac computer control for AI agents: desk tools, a fresh runner subagent, retry guards and a transcript token meter, installed with one command |
+| [decompose](https://github.com/aunysillyme-dev/aunx-decompose) | Task planner and wave checker for AI coding agents: splits prompts into checkable units and parallel waves, rejecting cycles and overlapping writes |
+| [aunx-skills](https://github.com/aunysillyme-dev/aunx-skills) | Ten standalone agent skills for Claude Code, Codex, Cursor and Gemini CLI: full output keeper, number guard, docs fetch ladder, rename sweep and more |
+| [stack](https://github.com/aunysillyme-dev/stack) | AI tools list for everything you build with AI: curated stacks of tools, models and workflows as open JSON. Video and design live, more coming. |
 <!-- set:end -->
 
 ## How your AI uses it on a site
@@ -237,21 +242,21 @@ The [installer contract](docs/INSTALLER.md) defines preflight checks, exit codes
 
 Run `npx website-build-skill`, pick your host and let it copy the skill pack into your host's folder, then ask your AI to read the installed `SKILL.md`. It learns current practice in research, design, code, accessibility, performance, search and security before it touches your site.
 
-### Which AI tools does it work with?
+### Which AI tools does website-build-skill work with?
 
-Any AI that can read files works with the SOLO method, including Claude, ChatGPT, Grok, Cursor and Copilot. TEAM installs the seven workers' files for Claude Code, Codex, Hermes, Google Antigravity, Gemini CLI and Grok Bot in one command; you open each session yourself and carry the handoffs between them, with Researcher first; see [Choose your host](#choose-your-host) for each setup guide.
+website-build-skill works in SOLO mode with any AI that can read files, including Claude, ChatGPT, Grok, Cursor and Copilot, while TEAM installs the seven workers' files for Claude Code, Codex, Hermes, Google Antigravity, Gemini CLI and Grok Bot in one command; you open each session yourself and carry the handoffs between them, with Researcher first; see [Choose your host](#choose-your-host) for each setup guide.
 
-### What does my AI research before it builds?
+### What does my AI research before building a website?
 
-It researches fourteen domains current to the day of your request, from design and accessibility to performance, security, stack and search, and saves a library with source URLs and access dates so later pages can refresh stale claims. See [What your AI learns](#what-your-ai-learns) for the full list.
+With website-build-skill, your AI researches fourteen domains current to the day of your request, from design and accessibility to performance, security, stack and search, and saves a library with source URLs and access dates so later pages can refresh stale claims. See [What your AI learns](#what-your-ai-learns) for the full list.
 
-### Can one AI run it, or does it need a team?
+### Can one AI run website-build-skill, or what is the difference between SOLO and TEAM?
 
-Either. SOLO has one AI learn the whole method and do every job itself with nothing else to install; TEAM installs the seven workers' files in one command; you open each session yourself and carry the handoffs between them. Researcher goes first. Pick SOLO if you are not sure; moving to TEAM later keeps everything you have already done.
+Either mode works in website-build-skill: SOLO has one AI learn the whole method and do every job itself with nothing else to install, while TEAM installs the seven workers' files in one command; you open each session yourself and carry the handoffs between them, and Researcher goes first. Pick SOLO if you are not sure; moving to TEAM later keeps everything you have already done.
 
-### How do I remove it?
+### How do I uninstall website-build-skill?
 
-Follow [Uninstall](#uninstall), using the target and directory from your install. It removes only files the installer wrote that still match its receipt. See the [installer guide](docs/INSTALLER.md) for flags and exit codes.
+Run `npx website-build-skill --uninstall` with the target and directory from your install, as shown in [Uninstall](#uninstall). website-build-skill removes only files the installer wrote that still match its receipt; see the [installer guide](docs/INSTALLER.md) for flags and exit codes.
 
 ## Uninstall
 

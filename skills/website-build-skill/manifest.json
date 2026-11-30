@@ -17,7 +17,7 @@
         "skill-zip",
         "native-skill"
       ],
-      "sha256": "b5710e95b51abba972906ca420621955bd93edbc110b86d3b2522cfef0406c4f"
+      "sha256": "61bd13ec3e0f5f4e6a9a11563169102620ccc941b1c0bf6e2d9199a8d004b897"
     },
     {
       "path": "manifest.json",
@@ -707,7 +707,7 @@
         "skill-zip",
         "native-skill"
       ],
-      "sha256": "42674f99152111f58783ad3d1d00eafc44c022927dd0bd3e520ce693d23136e4"
+      "sha256": "f0a47b60239ce39cdf62c860ade2d6a069d627e661ea1bb25265cc842cf56c16"
     },
     {
       "path": "templates/brief.md",

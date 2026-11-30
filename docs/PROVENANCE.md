@@ -43,7 +43,7 @@ One technique adapted (own wording, not copied text) into checklists/build.md (B
   press state, touch-target size, icon stroke weight, motion restraint): adapted from make-interfaces-feel-better,
   [github.com/jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better),
   commit `6d9f2f1df10e8ce2ae1708598a73b0506fb98794` (HEAD when read, 2026-11-18), MIT licence per its `LICENSE` file.
-  Chosen after a one-page, four-way comparison graded on the design QA gate (RND-112): the pack alone scored highest, and this
+  Chosen after a one-page, four-way comparison graded on the design QA gate: the pack alone scored highest, and this
   skill's rules covered the finish details the pack's own build left out. No code or text was copied.
 
 ## Reference ledger
@@ -67,3 +67,6 @@ The setup-node v7.1.0 tag points to commit `949feb2413d6458794dcd2491c4babbbce0c
 Source: [upstream tag](https://github.com/actions/setup-node/releases/tag/v7.1.0), checked against the repository workflow pins.
 These tag checks identify pins only; they are not an audit of the actions. See the
 [baseline receipt](https://github.com/aunysillyme/website-build-skill/blob/main/docs/evidence/audit-baseline.json) for the separate hosted-check observation.
+
+The scorecard-action v2.6.0 tag points to commit `23f22cd43608bae7a1f1fa2603d7314dee9538a5` (via annotated tag `56eaeac26fc540dfface1f07f79b9426f1956b4d`).
+Source: [upstream tag](https://github.com/ossf/scorecard-action/releases/tag/v2.6.0), checked through the GitHub API.

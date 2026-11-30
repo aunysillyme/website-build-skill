@@ -23,10 +23,10 @@ Use synthetic fixtures and reserved example domains. Never paste real project tr
 
 ## Run locally
 
-Prerequisite: Node 18 or newer; no dependency install is required. The check matrix
-covers Node 18, 20, 22.22.3 and 24 on Ubuntu, plus packed installs on macOS and Windows
-with Node 22.22.3. The file installer is implemented; live host
-session loading remains UNVERIFIED. TEAM installs files; you open each session yourself
+Prerequisite: Node 22 or newer (`>=22`); no dependency install is required. The check matrix
+covers Node 22.22.3, 24 and 26 on Ubuntu, plus macOS and Windows runs on Node 22.22.3,
+and the release workflow runs on Node 26. Native SOLO loading is tested on Claude Code,
+Codex and the Grok Build CLI (one run each in `docs/evidence/`); other hosts and TEAM execution remain UNVERIFIED. TEAM installs files; you open each session yourself
 and carry the handoffs, with Researcher first. Registry publication is a separate
 release step, not something inferred from a working local executable.
 

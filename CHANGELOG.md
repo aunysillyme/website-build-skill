@@ -10,7 +10,7 @@ Version policy: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
 ### Added
 
-- Add `playbooks/feel-layer.md` for small static-site interaction details (six MIT/ISC vanilla JS picks: Lenis, NumberFlow, Rough Notation, canvas-confetti, AutoAnimate, Atropos, with single-entrypoint `prefers-reduced-motion` wiring and before/after verification gates), backed by test-page Lighthouse and Playwright evidence in `docs/evaluation/feel-layer/` (`RND-116`).
+- Add `playbooks/feel-layer.md` for small static-site interaction details (six MIT/ISC vanilla JS picks: Lenis, NumberFlow, Rough Notation, canvas-confetti, AutoAnimate, Atropos, with single-entrypoint `prefers-reduced-motion` wiring and before/after verification gates), backed by test-page Lighthouse and Playwright evidence in `docs/evaluation/feel-layer/`.
 
 ### Changed
 
@@ -326,7 +326,6 @@ Version policy: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
 ### Planned
 
-- Generated native workers for the seven-role team, gated on schema and permission tests.
 - Clean-client trials, behavioral evaluations and fresh-tarball trials on Linux and Windows.
 
 [Unreleased]: https://github.com/aunysillyme/website-build-skill/compare/v0.1.26...HEAD

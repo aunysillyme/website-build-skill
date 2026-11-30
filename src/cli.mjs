@@ -1,9 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { install, packageInfo, choiceText } from './install.mjs';
 import { targets } from './catalog.mjs';
-import { checkLibrary } from './library-check.mjs';
 
-const help = `website-build-skill ${packageInfo.version}
+const pkgVersion = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+
+const help = `website-build-skill ${pkgVersion}
 check-library <site-work-dir> (read-only receipt validation)
 --solo | --team  --target ${Object.keys(targets).join('|')}
 --dir <path>  --scope project|user  --output-dir <path>
@@ -43,11 +44,13 @@ export async function main(args = process.argv.slice(2), { input = process.stdin
   try {
     if (args[0] === 'check-library') {
       if (args.length !== 2 || !args[1] || args[1].startsWith('--')) throw Error('Usage: website-build-skill check-library <site-work-dir>');
+      const { checkLibrary } = await import('./library-check.mjs');
       return checkLibrary(args[1]);
     }
     request = parseArgs(args);
     if (request.help) return { code: 0, message: help };
-    if (request.version) return { code: 0, message: packageInfo.version };
+    if (request.version) return { code: 0, message: pkgVersion };
+    const { install, choiceText } = await import('./install.mjs');
     if (request.uninstall) {
       if (!request.receipt && (!request.target || (!request.dir && request.scope !== 'user'))) {
         throw Error('Uninstall requires --receipt or --target with --dir or --scope user');
@@ -64,7 +67,6 @@ export async function main(args = process.argv.slice(2), { input = process.stdin
         output.write(text);
         const answer = await answers.next();
         if (answer.done) throw Error('Invalid input: stdin ended before an answer (EOF)');
-        // Paths and export destinations can be case-sensitive. Normalize choices only.
         return answer.value.trim();
       };
       try {
