@@ -6,15 +6,22 @@ Version policy: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
-## [0.1.26] - 2026-11-18
+## [0.1.26] - 2026-11-29
 
 ### Added
 
 - Add `playbooks/feel-layer.md` for small static-site interaction details (six MIT/ISC vanilla JS picks: Lenis, NumberFlow, Rough Notation, canvas-confetti, AutoAnimate, Atropos, with single-entrypoint `prefers-reduced-motion` wiring and before/after verification gates), backed by test-page Lighthouse and Playwright evidence in `docs/evaluation/feel-layer/`.
 
+### Fixed
+
+- Restore `.github/workflows/notify-dev-site.yml` to the strict JSON-subset workflow format with top-level concurrency, a 5-minute timeout, and `curl --config -` stdin secret delivery (#49).
+- Track CommonMark fence characters and run lengths in `src/bundle.mjs` `rebase()` and skip full multi-line `ASK DATE prerequisite:` paragraphs in `describe()` so nested quadruple-backtick examples and `llms.txt` prompt summaries render accurately (#49).
+- Expand `src/validate.mjs` public-hygiene checks across tracked content and filenames, and cache file reads, SHA-256 digests, CommonMark fence scans, and heading anchors per validation pass (#49).
+
 ### Changed
 
 - Add an interface finish pass to the build gate (`checklists/build.md` B08): concentric radii, text wrapping, tabular figures, explicit transition properties, press state, touch-target size, icon stroke weight and motion restraint, adapted in our own wording from make-interfaces-feel-better (MIT) with credit in `docs/PROVENANCE.md`.
+- Update `ossf/scorecard-action` to `v2.6.0` across `.github/workflows/scorecard.yml`, `src/validate.mjs`, and `docs/PROVENANCE.md`, sync the nine-row shared repository set across `README.md` and `llms.txt`, and expand `package.json` `keywords` to 36 discovery terms (#49).
 
 ## [0.1.25] - 2026-11-18
 
