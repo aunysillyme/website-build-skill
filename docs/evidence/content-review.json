@@ -7,7 +7,7 @@
       "review": "CLA change: reviewed the exact agreement box against the authorized task bundle and workflow matcher. Implementation-agent editorial review; independent review remains pending."
     },
     "AGENTS.md": {
-      "sha256": "426a2268b3cbfa4f5e198585c8119f47f5655f3bfa58fd5c88214a7cdc4e1c36",
+      "sha256": "804625dc33a0e29612e332ba93242229d5ad71dd6c9bbbd1592254a2dab3b6af",
       "disposition": "status-claims-bound-to-receipts",
       "claims": [
         {
@@ -23,7 +23,7 @@
           "evidence": "docs/evidence/host-trial-codex-2026-09-24.json"
         }
       ],
-      "review": "0.1.5 (#15): status line narrowed to the two SOLO loading receipts; other hosts, TEAM, account tools and independent review stay UNVERIFIED. Claude editorial review. 0.1.6 (#15): Grok Build CLI 1.0.40 SOLO native-loading receipt added; wording promoted only for that client, in a trusted folder, one run; Grok Bot (Bots app) stays awaiting its trial. Claude (orchestrator, ran the trial) editorial review, independent review remains pending. 0.1.11: the three accuracy lines moved unchanged from CLAUDE.md; the method and contributor instructions stay in one source. Implementation-agent editorial review; independent review remains pending. 0.1.25 (#40, #41): updated TEAM subagent generator summary (claude-code, codex, gemini-cli, antigravity), manual relay fallback, and UNVERIFIED TEAM loading/execution notice against src/agents.mjs and adapters."
+      "review": "0.1.5 (#15): status line narrowed to the two SOLO loading receipts; other hosts, TEAM, account tools and independent review stay UNVERIFIED. Claude editorial review. 0.1.6 (#15): Grok Build CLI 1.0.40 SOLO native-loading receipt added; wording promoted only for that client, in a trusted folder, one run; Grok Bot (Bots app) stays awaiting its trial. Claude (orchestrator, ran the trial) editorial review, independent review remains pending. 0.1.11: the three accuracy lines moved unchanged from CLAUDE.md; the method and contributor instructions stay in one source. Implementation-agent editorial review; independent review remains pending. 0.1.25 (#40, #41): updated TEAM subagent generator summary (claude-code, codex, gemini-cli, antigravity), manual relay fallback, and UNVERIFIED TEAM loading/execution notice against src/agents.mjs and adapters. Commit-text instruction added (instruction only, no new claim); Claude editorial review."
     },
     "CHANGELOG.md": {
       "sha256": "e16958eda68113f47c3dd02bc1820872859789e921534b28878d954c3f8e2774",

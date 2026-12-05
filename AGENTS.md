@@ -17,6 +17,6 @@ Run `node scripts/check.mjs` and `node --test test/*.test.mjs`.
 The installer generates native subagent definitions in `--team` mode for Claude Code (`.claude/agents/website-<role>.md` with `disallowedTools: Write, Edit, Bash` on reviewer), Codex (`.codex/agents/website-<role>.toml`, inheriting parent sandbox/approval settings), Gemini CLI (`.gemini/agents/website-<role>.md`), and Google Antigravity (`.agents/agents/website-<role>.md`, or `~/.gemini/config/agents/website-<role>.md` with `--scope user`). Manual relay stays available for manual hosts (`adapters/grok.md#manual-fallback`). Installing definitions does not start seven running sessions, and TEAM loading and execution receipts remain UNVERIFIED until recorded trials.
 Native SOLO loading is tested on Claude Code, Codex and the Grok Build CLI (one run each, receipts in docs/evidence/).
 Other hosts, TEAM, account tools and independent-review access are UNVERIFIED until a real trial.
-Report actual results and skips. No em dashes or private project data in public files.
+Report actual results and skips. Commit messages and PR text describe the change only. No internal tracker ids. No em dashes or private project data in public files.
 The installer refuses to clobber: preserve existing files during manual copies too.
 Do not publish or change account/repository settings without authorization.
