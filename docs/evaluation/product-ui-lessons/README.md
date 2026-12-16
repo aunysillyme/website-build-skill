@@ -17,6 +17,7 @@ node css-census.mjs styles.css
 ```
 
 Hashed asset names change with each X release; a newer file gives different counts.
+Counts are raw string occurrences: escaped utility class names and `@supports` tests inflate them. A review on 2026-12-16 parsed fewer real rules (for example 17 container queries, 81 rules with `:focus-visible`).
 
 ## Observed
 
@@ -24,10 +25,10 @@ Hashed asset names change with each X release; a newer file gives different coun
 |---|---|
 | Stylesheet | 459,784 bytes, Tailwind v4 layers (properties, theme, base, components, utilities) |
 | Custom properties | 549 in total; 133 numbered scale steps, 108 semantic roles, 44 component-scoped, 24 state variants (census heuristics) |
-| Type scale | Each size is `calc(px / var(--x-root-font-size,16) * 1rem * var(--x-font-scale,1))` |
-| Preference queries | reduced motion 10, reduced transparency 3, forced colors 11, hover 27, coarse pointer 4, prefers-contrast 0 |
-| Modern CSS | `@supports` 193, `:has()` 129, `color-mix()` 329, view transitions 29, scroll timelines 19, container queries 26, `@starting-style` 8, `corner-shape` 12 |
-| Focus | 108 `:focus-visible` rules; ring hidden only when the root marks pointer input |
+| Type scale | Named scale tokens use `calc(15 / var(--x-root-font-size,16) * 1rem * var(--x-font-scale,1))` style formulas; some fixed pixel sizes remain |
+| Preference queries (raw occurrences) | reduced motion 10, reduced transparency 3, forced colors 11, hover 27, coarse pointer 4, prefers-contrast 0 |
+| Modern CSS (raw occurrences) | `@supports` 193, `:has()` 129, `color-mix()` 329, view transitions 29, scroll timelines 19, container 26 (17 real `@container` at-rules when escaped class names are excluded), `@starting-style` 8, `corner-shape` 12 |
+| Focus (raw occurrences) | 108 `:focus-visible` matches; a 2 px ring with 2 px offset, removed on non-editable elements that carry a pointer input-modality attribute |
 | Client | React with `hydrateRoot`, Vite module chunks, Relay, a service worker |
 | Head | Three preloaded subset font weights, preconnect to API and media hosts, `fetchpriority=high` on one image |
 | Viewport meta | `maximum-scale=1,user-scalable=0` |

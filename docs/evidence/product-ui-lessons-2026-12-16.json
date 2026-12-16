@@ -6,12 +6,12 @@
   "date": "2026-12-16",
   "exitCode": 0,
   "artifact": "docs/evaluation/product-ui-lessons/census-x-com-2026-12-16.json",
-  "artifactSha256": "3db11231d0c615e7fb2788e80bc5bb820820a63859cb264ad7d3261f4f942023",
+  "artifactSha256": "0a3df74d21e2bd14bd05c507a3e4918147f6255f0d49194db70b6c4886543500",
   "digestMethod": "SHA-256 of docs/evaluation/product-ui-lessons/census-x-com-2026-12-16.json.",
   "observed": {
     "stylesheetSha256": "eec71c0a36fc90f0aca1a1100719c51b81a36e4ae861eea64d1de0496ec654c5",
     "customProperties": 549,
-    "focusVisibleRules": 108,
+    "focusVisibleRawOccurrences": 108,
     "viewportMeta": "maximum-scale=1,user-scalable=0",
     "skipLinkFound": false,
     "buttonsUnder24px": "27 of 145 measured"

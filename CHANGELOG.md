@@ -8,7 +8,7 @@ Version policy: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
 ### Added
 
-- Add `playbooks/product-ui-lessons.md`: practices taken from an inspection of the 2026 x.com web rebuild (content in the first HTML, three-tier tokens with a font-scale factor, real fallbacks for reduced motion, reduced transparency, forced colors, hover and touch, keyboard-only focus rings, `@supports`-gated modern CSS) and from user reaction to its UI changes since 2023, turned into rules for cards, controls, guessed data, action placement and motion budgets. Builder and Designer read it; evidence and a reusable stylesheet census script live in `docs/evaluation/product-ui-lessons/`.
+- Add `playbooks/product-ui-lessons.md`: practices taken from an inspection of the 2026 x.com web rebuild (content in the first HTML, three-tier tokens with a font-scale factor, fallbacks for reduced motion, reduced transparency, forced colors, hover and touch, visible `:focus-visible` rings, `@supports`-gated modern CSS) and from user reaction to its UI changes since 2023, turned into rules for cards, controls, guessed data, action placement and motion budgets. Builder and Designer read it; evidence and a reusable stylesheet census script live in `docs/evaluation/product-ui-lessons/`.
 
 ## [0.1.26] - 2026-11-29
 
