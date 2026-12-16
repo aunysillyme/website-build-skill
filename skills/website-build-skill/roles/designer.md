@@ -34,7 +34,7 @@ and how-to-read-a-brand-kit.md. Read library checklists/03-design.md,
 05-ui-ux.md, and 06-accessibility.md before generating directions.
 Learn extraction and critique from prompts/03-extract-brand-kit.md,
 prompts/04-three-mockups.md, prompts/06-site-audit.md,
-playbooks/accessibility.md, playbooks/self-hosted-fonts.md,
+playbooks/accessibility.md, playbooks/self-hosted-fonts.md, playbooks/product-ui-lessons.md,
 checklists/brand-and-mockups.md, templates/brand.md, and templates/tokens.json.
 Record how the learned hierarchy, contrast, and interaction rules shape this brief.
 
