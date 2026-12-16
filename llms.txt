@@ -29,7 +29,7 @@ TEAM: one command installs the seven workers' files; you open each session yours
 ## Active sources
 
 - [SKILL.md](skills/website-build-skill/SKILL.md): Website Build Skill
-- [manifest.json](skills/website-build-skill/manifest.json): Index of all 59 skill assets with kind, version and bundles, plus the stage gates
+- [manifest.json](skills/website-build-skill/manifest.json): Index of all 60 skill assets with kind, version and bundles, plus the stage gates
 - [prompts/00-start.md](skills/website-build-skill/prompts/00-start.md): Help me build a website using Research. Learn. Ingest. Execute: Match. Mock. Build. Pro...
 - [prompts/01-website-deep-research.md](skills/website-build-skill/prompts/01-website-deep-research.md): Deep Research prompt to make your agent good at building websites
 - [prompts/03-extract-brand-kit.md](skills/website-build-skill/prompts/03-extract-brand-kit.md): Turn my approved materials into a brand kit that a website builder can use and test.
@@ -56,6 +56,7 @@ TEAM: one command installs the seven workers' files; you open each session yours
 - [playbooks/self-hosted-fonts.md](skills/website-build-skill/playbooks/self-hosted-fonts.md): Serve licensed fonts from the site
 - [playbooks/embed-facades.md](skills/website-build-skill/playbooks/embed-facades.md): Load providers after deliberate activation
 - [playbooks/feel-layer.md](skills/website-build-skill/playbooks/feel-layer.md): Add small interaction details without a framework rewrite
+- [playbooks/product-ui-lessons.md](skills/website-build-skill/playbooks/product-ui-lessons.md): Learn from a large product's redesign and its users
 - [playbooks/security-headers.md](skills/website-build-skill/playbooks/security-headers.md): Tailor headers to the real response
 - [playbooks/structured-data-and-llms.md](skills/website-build-skill/playbooks/structured-data-and-llms.md): Keep discovery content truthful
 - [playbooks/performance-budgets.md](skills/website-build-skill/playbooks/performance-budgets.md): Measure the experience against explicit budgets

@@ -285,7 +285,7 @@
         "skill-zip",
         "native-skill"
       ],
-      "sha256": "0f3f54fdee5bfc431f48c5a5024dca19b055fbd83504b66ab60e4b618b11b83f"
+      "sha256": "be062af38a1a9fd0786f94a653b54d05eba20c147e9d479dd56e0975a41fa444"
     },
     {
       "path": "roles/graphics.md",
@@ -315,7 +315,7 @@
         "skill-zip",
         "native-skill"
       ],
-      "sha256": "8c5b8777139a8fc888fc86a3386a420810fe43f3ef2211e816cac462eb1a0317"
+      "sha256": "68e13bada202b01ae50b845f4b2ba013f29842af5a3fe3693715b6f9cdfb36d5"
     },
     {
       "path": "roles/optimizer.md",
@@ -436,6 +436,21 @@
         "native-skill"
       ],
       "sha256": "86c35268c24ec636460d0cfff25f10a3301fcd78bb814b3527e401e9310cc2e8"
+    },
+    {
+      "path": "playbooks/product-ui-lessons.md",
+      "version": "0.1.0",
+      "kind": "playbook",
+      "active": true,
+      "bundles": [
+        "playbooks"
+      ],
+      "distributions": [
+        "npm",
+        "skill-zip",
+        "native-skill"
+      ],
+      "sha256": "21d387dad8da94bc9c4b5c37354aecd77ce7bd6404a69236ad7a002f70e5dd8b"
     },
     {
       "path": "playbooks/security-headers.md",
@@ -1071,6 +1086,7 @@
         "playbooks/self-hosted-fonts.md",
         "playbooks/embed-facades.md",
         "playbooks/feel-layer.md",
+        "playbooks/product-ui-lessons.md",
         "references/stacks/static-html.md",
         "references/stacks/scripted-static.md",
         "references/stacks/framework.md",
@@ -1305,6 +1321,7 @@
       "playbooks/self-hosted-fonts.md",
       "playbooks/embed-facades.md",
       "playbooks/feel-layer.md",
+      "playbooks/product-ui-lessons.md",
       "playbooks/security-headers.md",
       "playbooks/structured-data-and-llms.md",
       "playbooks/performance-budgets.md",
@@ -1371,6 +1388,7 @@
         "playbooks/self-hosted-fonts.md",
         "playbooks/embed-facades.md",
         "playbooks/feel-layer.md",
+        "playbooks/product-ui-lessons.md",
         "playbooks/security-headers.md",
         "playbooks/structured-data-and-llms.md",
         "playbooks/performance-budgets.md",
@@ -1436,6 +1454,7 @@
         "playbooks/self-hosted-fonts.md",
         "playbooks/embed-facades.md",
         "playbooks/feel-layer.md",
+        "playbooks/product-ui-lessons.md",
         "playbooks/security-headers.md",
         "playbooks/structured-data-and-llms.md",
         "playbooks/performance-budgets.md",
@@ -1501,6 +1520,7 @@
         "playbooks/self-hosted-fonts.md",
         "playbooks/embed-facades.md",
         "playbooks/feel-layer.md",
+        "playbooks/product-ui-lessons.md",
         "playbooks/security-headers.md",
         "playbooks/structured-data-and-llms.md",
         "playbooks/performance-budgets.md",
