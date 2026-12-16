@@ -2,7 +2,8 @@
   "file": "styles-cdd74c9e1fc7e.css",
   "sha256": "eec71c0a36fc90f0aca1a1100719c51b81a36e4ae861eea64d1de0496ec654c5",
   "bytes": 459784,
-  "features": {
+  "method": "raw regex occurrences, not parsed rules",
+  "rawOccurrences": {
     "layer": 4,
     "supports": 193,
     "container": 26,

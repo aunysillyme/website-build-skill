@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Count modern CSS features, user-preference queries and token tiers in one stylesheet.
+// Count raw string occurrences of modern CSS features, user-preference queries and token tiers
+// in one stylesheet. Escaped utility class names and @supports tests are counted too, so read
+// the numbers as leads and confirm a construct by reading the rule.
 // Usage: node css-census.mjs <path-to-local.css>
 // Reads a local copy only; fetch the stylesheet yourself and record its URL and digest.
 import { readFileSync } from 'node:fs';
@@ -41,7 +43,7 @@ const patterns = {
   unicodeRange: /unicode-range/g,
 };
 
-const features = Object.fromEntries(Object.entries(patterns).map(([k, re]) => [k, count(re)]));
+const rawOccurrences = Object.fromEntries(Object.entries(patterns).map(([k, re]) => [k, count(re)]));
 const vars = [...new Set([...css.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]))];
 const scale = vars.filter((v) => /-(0\d\d|[1-9]\d{2,3})$/.test(v)).length;
 const semantic = vars.filter((v) => /-(bg|fg|border|ring|overlay|shadow)-/.test(v)).length;
@@ -52,6 +54,7 @@ console.log(JSON.stringify({
   file,
   sha256: createHash('sha256').update(css).digest('hex'),
   bytes: Buffer.byteLength(css),
-  features,
+  method: 'raw regex occurrences, not parsed rules',
+  rawOccurrences,
   tokens: { total: vars.length, numberedScale: scale, semanticRole: semantic, componentScoped: component, stateVariants: states },
 }, null, 2));
