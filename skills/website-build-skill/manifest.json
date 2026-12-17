@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "packageVersion": "0.1.26",
+  "packageVersion": "0.1.27",
   "skillName": "website-build-skill",
   "pathBase": "All asset paths resolve from this manifest directory; runtime paths resolve in the authorized user project.",
   "assets": [
@@ -17,7 +17,7 @@
         "skill-zip",
         "native-skill"
       ],
-      "sha256": "61bd13ec3e0f5f4e6a9a11563169102620ccc941b1c0bf6e2d9199a8d004b897"
+      "sha256": "018ff323c106c4995e5b070330f1658915a0718ebc09b8c12b1205a968d48d8c"
     },
     {
       "path": "manifest.json",
@@ -858,7 +858,7 @@
         "skill-zip",
         "native-skill"
       ],
-      "sha256": "c598b17f9b121ed3ed8de324bc874f98ce5436bd6678871584c030d7a4bab19d"
+      "sha256": "b8aeedaafebeb86f39bf0a17963b8503a7b49f5e7051edb8abfccfcdeeb69b4d"
     },
     {
       "path": "examples/fictional-studio-brief.md",
