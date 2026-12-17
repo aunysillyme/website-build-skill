@@ -6,6 +6,8 @@ Version policy: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [0.1.27] - 2026-12-17
+
 ### Added
 
 - Add `playbooks/product-ui-lessons.md`: interface rules distilled from large product rebuilds and user reaction to their changes: readable content in the first HTML, three-tier tokens with a font-scale factor, fallbacks for reduced motion, reduced transparency, forced colors, hover and touch, visible `:focus-visible` rings, `@supports`-gated modern CSS, and rules for cards, renamed controls, inferred data, action placement and motion budgets. Builder and Designer read it; an optional stylesheet census script lives in `docs/evaluation/product-ui-lessons/`.
@@ -339,7 +341,8 @@ Version policy: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
 - Clean-client trials, behavioral evaluations and fresh-tarball trials on Linux and Windows.
 
-[Unreleased]: https://github.com/aunysillyme/website-build-skill/compare/v0.1.26...HEAD
+[Unreleased]: https://github.com/aunysillyme/website-build-skill/compare/v0.1.27...HEAD
+[0.1.27]: https://github.com/aunysillyme/website-build-skill/compare/v0.1.26...v0.1.27
 [0.1.26]: https://github.com/aunysillyme/website-build-skill/compare/v0.1.25...v0.1.26
 [0.1.25]: https://github.com/aunysillyme/website-build-skill/compare/v0.1.24...v0.1.25
 [0.1.24]: https://github.com/aunysillyme/website-build-skill/compare/v0.1.23...v0.1.24
