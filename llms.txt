@@ -56,7 +56,7 @@ TEAM: one command installs the seven workers' files; you open each session yours
 - [playbooks/self-hosted-fonts.md](skills/website-build-skill/playbooks/self-hosted-fonts.md): Serve licensed fonts from the site
 - [playbooks/embed-facades.md](skills/website-build-skill/playbooks/embed-facades.md): Load providers after deliberate activation
 - [playbooks/feel-layer.md](skills/website-build-skill/playbooks/feel-layer.md): Add small interaction details without a framework rewrite
-- [playbooks/product-ui-lessons.md](skills/website-build-skill/playbooks/product-ui-lessons.md): Learn from a large product's redesign and its users
+- [playbooks/product-ui-lessons.md](skills/website-build-skill/playbooks/product-ui-lessons.md): Apply interface lessons from large product rebuilds
 - [playbooks/security-headers.md](skills/website-build-skill/playbooks/security-headers.md): Tailor headers to the real response
 - [playbooks/structured-data-and-llms.md](skills/website-build-skill/playbooks/structured-data-and-llms.md): Keep discovery content truthful
 - [playbooks/performance-budgets.md](skills/website-build-skill/playbooks/performance-budgets.md): Measure the experience against explicit budgets
