@@ -450,7 +450,7 @@
         "skill-zip",
         "native-skill"
       ],
-      "sha256": "1f76feb3762e0828817616bac3c8de1024b23cb1e0381cbc1f0c025d8f97391f"
+      "sha256": "5647f7037708f04b120e03a1a80189b67eabb15631bb122dabaca7cc8e123094"
     },
     {
       "path": "playbooks/security-headers.md",
